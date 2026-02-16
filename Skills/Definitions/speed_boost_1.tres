@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Skills/SkillData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "speed_boost_1"
+display_name = "Swift Movement"
+description = "Increases movement speed by 15%. Requires Endurance I."
+xp_cost = 150
+required_skills = ["stamina_boost_1"]
+skill_type = 0
+speed_multiplier = 1.15

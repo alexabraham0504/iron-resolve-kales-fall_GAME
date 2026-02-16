@@ -1,0 +1,73 @@
+{
+  "name": "tutorial_intro",
+  "nodes": [
+    {
+      "id": "start",
+      "on_start_event": "camera:npc_closeup",
+      "lines": [
+        {
+          "speaker": "Mysterious Figure",
+          "text": "Welcome, warrior. You've finally arrived.",
+          "portrait": "npc",
+          "camera_target": "npc_closeup",
+          "wait_time": 0.5
+        },
+        {
+          "speaker": "Mysterious Figure",
+          "text": "The path ahead is dangerous. Are you prepared?",
+          "portrait": "npc",
+          "choices": [
+            {
+              "text": "I'm ready for anything.",
+              "next_node": "confident_response"
+            },
+            {
+              "text": "What dangers lie ahead?",
+              "next_node": "cautious_response"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confident_response",
+      "lines": [
+        {
+          "speaker": "Mysterious Figure",
+          "text": "Good. Confidence will serve you well. But don't let it blind you.",
+          "portrait": "npc"
+        }
+      ],
+      "next_node": "tutorial_explanation"
+    },
+    {
+      "id": "cautious_response",
+      "lines": [
+        {
+          "speaker": "Mysterious Figure",
+          "text": "Wise to ask. Many enemies patrol these lands. Stealth is your ally.",
+          "portrait": "npc"
+        }
+      ],
+      "next_node": "tutorial_explanation"
+    },
+    {
+      "id": "tutorial_explanation",
+      "on_start_event": "camera:player_view",
+      "lines": [
+        {
+          "speaker": "Mysterious Figure",
+          "text": "Use the shadows to your advantage. Strike when they least expect it.",
+          "portrait": "npc",
+          "animation": "player|demonstrate_stealth"
+        },
+        {
+          "speaker": "Mysterious Figure",
+          "text": "Now go. Your destiny awaits.",
+          "portrait": "npc"
+        }
+      ],
+      "on_end_event": "start_gameplay"
+    }
+  ]
+}

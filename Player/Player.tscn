@@ -1,0 +1,137 @@
+[gd_scene load_steps=10 format=3 uid="uid://bq8vx7k3m2n1p"]
+
+[ext_resource type="Script" path="res://Player/Player.gd" id="1_1"]
+[ext_resource type="Script" path="res://Player/PlayerAnimationController.gd" id="1_2"]
+[ext_resource type="Script" path="res://Player/Weapons/MeleeWeapon.gd" id="1_3"]
+[ext_resource type="Script" path="res://Player/Stealth/NoiseEmitter.gd" id="1_4"]
+[ext_resource type="Script" path="res://Player/Stealth/TakedownController.gd" id="1_5"]
+[ext_resource type="Script" path="res://Player/Inventory/InventoryManager.gd" id="1_6"]
+
+[sub_resource type="CapsuleShape3D" id="1_capsule"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="2_player_mat"]
+albedo_color = Color(0.74, 0.76, 0.82, 1)
+metallic = 0.05
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="3_player_mesh"]
+radius = 0.45
+height = 1.8
+material = SubResource("2_player_mat")
+
+[sub_resource type="StandardMaterial3D" id="4_body_mat"]
+albedo_color = Color(0.35, 0.4, 0.48, 1)
+
+[sub_resource type="StandardMaterial3D" id="5_detail_mat"]
+albedo_color = Color(0.82, 0.75, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="6_limb_mat"]
+albedo_color = Color(0.28, 0.32, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="7_torso_mesh"]
+size = Vector3(0.7, 1.1, 0.4)
+material = SubResource("4_body_mat")
+
+[sub_resource type="SphereMesh" id="8_head_mesh"]
+radius = 0.28
+material = SubResource("5_detail_mat")
+
+[sub_resource type="CylinderMesh" id="9_limb_mesh"]
+radius = 0.12
+height = 0.9
+material = SubResource("6_limb_mat")
+
+[sub_resource type="BoxShape3D" id="10_weapon_box"]
+size = Vector3(0.6, 0.6, 1.2)
+
+[sub_resource type="CapsuleShape3D" id="11_takedown_shape"]
+radius = 0.6
+height = 1.2
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_1")
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("3_player_mesh")
+visible = false
+
+[node name="Rig" type="Node3D" parent="Model"]
+
+[node name="Torso" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("7_torso_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+
+[node name="Head" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("8_head_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Arm_L" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("9_limb_mesh")
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0.5, 1.15, 0)
+
+[node name="Arm_R" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("9_limb_mesh")
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, -0.5, 1.15, 0)
+
+[node name="Leg_L" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("9_limb_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.1, 0)
+
+[node name="Leg_R" type="MeshInstance3D" parent="Model/Rig"]
+mesh = SubResource("9_limb_mesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.1, 0)
+
+[node name="WeaponPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.5)
+
+[node name="MeleeWeapon" type="Area3D" parent="Model/WeaponPivot"]
+script = ExtResource("1_3")
+owner_node_path = NodePath("../..")
+monitoring = false
+monitorable = false
+
+[node name="WeaponCollision" type="CollisionShape3D" parent="Model/WeaponPivot/MeleeWeapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+shape = SubResource("10_weapon_box")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 5)
+fov = 75.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("1_2")
+animation_player_path = NodePath("../AnimationPlayer")
+model_path = NodePath("../Model")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("1_capsule")
+
+[node name="Stealth" type="Node3D" parent="."]
+
+[node name="NoiseEmitter" type="Node3D" parent="Stealth"]
+script = ExtResource("1_4")
+
+[node name="TakedownArea" type="Area3D" parent="Stealth"]
+script = ExtResource("1_5")
+monitoring = true
+monitorable = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stealth/TakedownArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0)
+shape = SubResource("11_takedown_shape")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("1_6")
+

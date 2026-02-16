@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Skills/SkillData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "health_boost_2"
+display_name = "Vitality II"
+description = "Further increases maximum health by 50 points. Requires Vitality I and Warrior's Strength."
+xp_cost = 250
+required_skills = ["health_boost_1", "damage_boost_1"]
+skill_type = 0
+health_bonus = 50.0

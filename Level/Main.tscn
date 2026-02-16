@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://kk7s2duijlhd"]
+
+[ext_resource type="PackedScene" uid="uid://bq8vx7k3m2n1p" path="res://Player/Player.tscn" id="1_1"]
+[ext_resource type="PackedScene" path="res://UI/HUD.tscn" id="1_2"]
+[ext_resource type="PackedScene" path="res://Enemies/Enemy.tscn" id="1_3"]
+[ext_resource type="PackedScene" path="res://UI/InventoryHUD.tscn" id="1_4"]
+
+[sub_resource type="StandardMaterial3D" id="4_ground_mat"]
+albedo_color = Color(0.29, 0.31, 0.36, 1)
+roughness = 0.8
+
+[sub_resource type="WorldBoundaryShape3D" id="2_plane_shape"]
+
+[sub_resource type="NavigationMesh" id="3_nav_mesh"]
+vertices = PackedVector3Array(-50, 0, -50, 50, 0, -50, 50, 0, 50, -50, 0, 50)
+polygons = [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()]
+
+[node name="Main" type="Node3D"]
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="World"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground"]
+transform = Transform3D(0.8496166, -0.52740073, 0, 0.5274007, 0.8496166, 0, 0, 0, 0.9999998, 0, 0, 0)
+material_override = SubResource("4_ground_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground"]
+shape = SubResource("2_plane_shape")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World"]
+navigation_mesh = SubResource("3_nav_mesh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.457542)
+
+[node name="Enemy" parent="." instance=ExtResource("1_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.753917, 3.8823686, 5.3751945)
+
+[node name="HUD" parent="." instance=ExtResource("1_2")]
+
+[node name="InventoryHUD" parent="." instance=ExtResource("1_4")]
